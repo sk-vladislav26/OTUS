@@ -1,0 +1,217 @@
+skv0505@skv0505-Silver:~/BASH_dir/Vagrant/SELinux/vagrant_selinux_dns/vagrant_selinux_dns_problems$ sudo vagrant up
+Bringing machine 'ns01' up with 'libvirt' provider...
+Bringing machine 'client' up with 'libvirt' provider...
+==> ns01: Creating image (snapshot of base box volume).
+==> client: Creating image (snapshot of base box volume).
+==> ns01: Creating domain with the following settings...
+==> client: Creating domain with the following settings...
+==> client:  -- Name:              vagrant_selinux_dns_problems_client
+==> client:  -- Description:       Source: /home/skv0505/BASH_dir/Vagrant/SELinux/vagrant_selinux_dns/vagrant_selinux_dns_problems/Vagrantfile
+==> ns01:  -- Name:              vagrant_selinux_dns_problems_ns01
+==> client:  -- Domain type:       kvm
+==> ns01:  -- Description:       Source: /home/skv0505/BASH_dir/Vagrant/SELinux/vagrant_selinux_dns/vagrant_selinux_dns_problems/Vagrantfile
+==> client:  -- Cpus:              2
+==> ns01:  -- Domain type:       kvm
+==> client:  -- Feature:           acpi
+==> ns01:  -- Cpus:              2
+==> client:  -- Feature:           apic
+==> ns01:  -- Feature:           acpi
+==> client:  -- Feature:           pae
+==> ns01:  -- Feature:           apic
+==> client:  -- Clock offset:      utc
+==> ns01:  -- Feature:           pae
+==> client:  -- Memory:            2048M
+==> ns01:  -- Clock offset:      utc
+==> client:  -- Management MAC:    
+==> ns01:  -- Memory:            2048M
+==> client:  -- Loader:            
+==> ns01:  -- Management MAC:    
+==> client:  -- Nvram:             
+==> ns01:  -- Loader:            
+==> client:  -- Base box:          /home/skv0505/BASH_dir/Vagrant/SELinux/vagrant_selinux/armlin9.box
+==> ns01:  -- Nvram:             
+==> client:  -- Storage pool:      default
+==> client:  -- Image():     /var/lib/libvirt/images/vagrant_selinux_dns_problems_client.img, 20G
+==> client:  -- Disk driver opts:  cache='default'
+==> ns01:  -- Base box:          /home/skv0505/BASH_dir/Vagrant/SELinux/vagrant_selinux/armlin9.box
+==> client:  -- Kernel:            
+==> ns01:  -- Storage pool:      default
+==> client:  -- Initrd:            
+==> ns01:  -- Image():     /var/lib/libvirt/images/vagrant_selinux_dns_problems_ns01.img, 20G
+==> client:  -- Graphics Type:     vnc
+==> ns01:  -- Disk driver opts:  cache='default'
+==> ns01:  -- Kernel:            
+==> ns01:  -- Initrd:            
+==> client:  -- Graphics Port:     -1
+==> ns01:  -- Graphics Type:     vnc
+==> ns01:  -- Graphics Port:     -1
+==> client:  -- Graphics IP:       127.0.0.1
+==> ns01:  -- Graphics IP:       127.0.0.1
+==> ns01:  -- Graphics Password: Not defined
+==> ns01:  -- Video Type:        cirrus
+==> ns01:  -- Video VRAM:        9216
+==> ns01:  -- Video 3D accel:    false
+==> client:  -- Graphics Password: Not defined
+==> ns01:  -- Sound Type:	
+==> ns01:  -- Keymap:            en-us
+==> ns01:  -- TPM Backend:       passthrough
+==> client:  -- Video Type:        cirrus
+==> ns01:  -- TPM Path:          
+==> ns01:  -- INPUT:             type=mouse, bus=ps2
+==> client:  -- Video VRAM:        9216
+==> client:  -- Video 3D accel:    false
+==> client:  -- Sound Type:	
+==> client:  -- Keymap:            en-us
+==> client:  -- TPM Backend:       passthrough
+==> client:  -- TPM Path:          
+==> client:  -- INPUT:             type=mouse, bus=ps2
+==> ns01: Creating shared folders metadata...
+==> client: Creating shared folders metadata...
+==> ns01: Starting domain.
+==> client: Starting domain.
+==> ns01: Waiting for domain to get an IP address...
+==> client: Waiting for domain to get an IP address...
+==> ns01: Waiting for machine to boot. This may take a few minutes...
+==> client: Waiting for machine to boot. This may take a few minutes...
+    ns01: SSH address: 192.168.121.146:22
+    client: SSH address: 192.168.121.162:22
+    ns01: SSH username: vagrant
+    client: SSH username: vagrant
+    ns01: SSH auth method: private key
+    client: SSH auth method: private key
+    client: Warning: Connection refused. Retrying...
+    ns01: Warning: Connection refused. Retrying...
+    ns01: 
+    ns01: Vagrant insecure key detected. Vagrant will automatically replace
+    ns01: this with a newly generated keypair for better security.
+    client: 
+    client: Vagrant insecure key detected. Vagrant will automatically replace
+    client: this with a newly generated keypair for better security.
+    ns01: 
+    ns01: Inserting generated public key within guest...
+    client: 
+    client: Inserting generated public key within guest...
+    ns01: Removing insecure key from the guest if it's present...
+    client: Removing insecure key from the guest if it's present...
+    ns01: Key inserted! Disconnecting and reconnecting using new SSH key...
+    client: Key inserted! Disconnecting and reconnecting using new SSH key...
+==> ns01: Machine booted and ready!
+==> ns01: Setting hostname...
+==> client: Machine booted and ready!
+==> client: Setting hostname...
+==> ns01: Configuring and enabling network interfaces...
+==> client: Configuring and enabling network interfaces...
+==> ns01: Running provisioner: ansible...
+==> client: Running provisioner: ansible...
+    ns01: Running ansible-playbook...
+    client: Running ansible-playbook...
+
+PLAY [all] *********************************************************************
+
+TASK [Gathering Facts] *********************************************************
+
+PLAY [all] *********************************************************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Platform linux on host ns01 is using the discovered Python
+interpreter at /usr/bin/python3.9, but future installation of another Python
+interpreter could change the meaning of that path. See
+https://docs.ansible.com/ansible-
+core/2.12/reference_appendices/interpreter_discovery.html for more information.
+ok: [ns01]
+
+TASK [install packages] ********************************************************
+[WARNING]: Platform linux on host client is using the discovered Python
+interpreter at /usr/bin/python3.9, but future installation of another Python
+interpreter could change the meaning of that path. See
+https://docs.ansible.com/ansible-
+core/2.12/reference_appendices/interpreter_discovery.html for more information.
+ok: [client]
+
+TASK [install packages] ********************************************************
+
+changed: [ns01]
+
+PLAY [ns01] ********************************************************************
+
+TASK [Gathering Facts] *********************************************************
+changed: [client]
+ok: [ns01]
+
+PLAY [ns01] ********************************************************************
+skipping: no hosts matched
+
+PLAY [client] ******************************************************************
+
+TASK [copy named.conf] *********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [client]
+
+TASK [copy resolv.conf to the client] ******************************************
+changed: [ns01]
+
+TASK [copy master zone dns.lab] ************************************************
+changed: [ns01] => (item=/home/skv0505/BASH_dir/Vagrant/SELinux/vagrant_selinux_dns/vagrant_selinux_dns_problems/provisioning/files/ns01/named.dns.lab)
+changed: [client]
+
+TASK [copy rndc conf file] *****************************************************
+changed: [ns01] => (item=/home/skv0505/BASH_dir/Vagrant/SELinux/vagrant_selinux_dns/vagrant_selinux_dns_problems/provisioning/files/ns01/named.dns.lab.view1)
+
+TASK [copy dynamic zone ddns.lab] **********************************************
+changed: [client]
+
+TASK [copy motd to the client] *************************************************
+changed: [ns01]
+
+TASK [copy dynamic zone ddns.lab.view1] ****************************************
+changed: [client]
+
+TASK [copy transferkey to client] **********************************************
+changed: [ns01]
+
+TASK [copy master zone newdns.lab] *********************************************
+changed: [client]
+
+PLAY RECAP *********************************************************************
+client                     : ok=7    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+changed: [ns01]
+
+TASK [copy rev zones] **********************************************************
+changed: [ns01]
+
+TASK [copy resolv.conf to server] **********************************************
+changed: [ns01]
+
+TASK [copy transferkey to server] **********************************************
+changed: [ns01]
+
+TASK [set /etc/named permissions] **********************************************
+changed: [ns01]
+
+TASK [set /etc/named/dynamic permissions] **************************************
+changed: [ns01]
+
+TASK [ensure named is running and enabled] *************************************
+changed: [ns01]
+
+PLAY [client] ******************************************************************
+skipping: no hosts matched
+
+PLAY RECAP *********************************************************************
+ns01                       : ok=14   changed=12   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+skv0505@skv0505-Silver:~/BASH_dir/Vagrant/SELinux/vagrant_selinux_dns/vagrant_selinux_dns_problems$ 
+
+
+skv0505@skv0505-Silver:~/BASH_dir/Vagrant/SELinux/vagrant_selinux_dns/vagrant_selinux_dns_problems$ sudo vagrant status
+Current machine states:
+
+ns01                      running (libvirt)
+client                    running (libvirt)
+
+This environment represents multiple VMs. The VMs are all listed
+above with their current state. For more information about a specific
+VM, run `vagrant status NAME`.
+

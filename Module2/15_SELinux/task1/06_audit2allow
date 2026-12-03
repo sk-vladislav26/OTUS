@@ -1,0 +1,500 @@
+type=SYSCALL msg=audit(1796298706.297:1113): arch=c000003e syscall=49 success=no exit=-13 a0=6 a1=56552c316870 a2=10 a3=7ffd8a700330 items=0 ppid=1 pid=7316 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nginx" exe="/usr/sbin/nginx" subj=system_u:system_r:httpd_t:s0 key=(null)ARCH=x86_64 SYSCALL=bind AUID="unset" UID="root" GID="root" EUID="root" SUID="root" FSUID="root" EGID="root" SGID="root" FSGID="root"
+type=SERVICE_START msg=audit(1796298706.299:1114): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=nginx comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'UID="root" AUID="unset"
+type=AVC msg=audit(1796298875.577:1132): avc:  denied  { name_bind } for  pid=7351 comm="nginx" src=4881 scontext=system_u:system_r:httpd_t:s0 tcontext=system_u:object_r:unreserved_port_t:s0 tclass=tcp_socket permissive=0
+type=SYSCALL msg=audit(1796298875.577:1132): arch=c000003e syscall=49 success=no exit=-13 a0=6 a1=5631138eb870 a2=10 a3=7ffd93832350 items=0 ppid=1 pid=7351 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nginx" exe="/usr/sbin/nginx" subj=system_u:system_r:httpd_t:s0 key=(null)ARCH=x86_64 SYSCALL=bind AUID="unset" UID="root" GID="root" EUID="root" SUID="root" FSUID="root" EGID="root" SGID="root" FSGID="root"
+type=SERVICE_START msg=audit(1796298875.579:1133): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=nginx comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'UID="root" AUID="unset"
+[vagrant@selinux ~]$ grep nginx /var/log/audit/audit.log | audit2allow -M nginx
+grep: /var/log/audit/audit.log: Permission denied
+Nothing to do
+[vagrant@selinux ~]$ sudo !!
+
+sudo
+sudo grep nginx /var/log/audit/audit.log | audit2allow -M nginx
+******************** IMPORTANT ***********************
+To make this policy package active, execute:
+
+semodule -i nginx.pp
+
+[vagrant@selinux ~]$ semodule -i nginx.pp
+libsemanage.semanage_create_store: Could not read from module store, active modules subdirectory at /var/lib/selinux/targeted/active/modules. (Permission denied).
+libsemanage.semanage_direct_connect: could not establish direct connection (Permission denied).
+semodule:  Could not connect to policy handler
+[vagrant@selinux ~]$ sudo !!
+sudo semodule -i nginx.pp
+[vagrant@selinux ~]$ echo $?
+0
+[vagrant@selinux ~]$ !32;!34
+sudo systemctl restart nginx.service;sudo systemctl status nginx.service
+● nginx.service - The nginx HTTP and reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; disabled; preset: disabled)
+     Active: active (running) since Thu 2026-12-03 11:58:43 UTC; 33ms ago
+    Process: 7396 ExecStartPre=/usr/bin/rm -f /run/nginx.pid (code=exited, status=0/SUCCESS)
+    Process: 7397 ExecStartPre=/usr/sbin/nginx -t (code=exited, status=0/SUCCESS)
+    Process: 7398 ExecStart=/usr/sbin/nginx (code=exited, status=0/SUCCESS)
+   Main PID: 7399 (nginx)
+      Tasks: 3 (limit: 12052)
+     Memory: 3.2M (peak: 3.2M)
+        CPU: 39ms
+     CGroup: /system.slice/nginx.service
+             ├─7399 "nginx: master process /usr/sbin/nginx"
+             ├─7400 "nginx: worker process"
+             └─7401 "nginx: worker process"
+
+Dec 03 11:58:43 selinux systemd[1]: Starting The nginx HTTP and reverse proxy server...
+Dec 03 11:58:43 selinux nginx[7397]: nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+Dec 03 11:58:43 selinux nginx[7397]: nginx: configuration file /etc/nginx/nginx.conf test is successful
+Dec 03 11:58:43 selinux systemd[1]: Started The nginx HTTP and reverse proxy server.
+
+
+
+[vagrant@selinux ~]$ semodule -l
+libsemanage.semanage_create_store: Could not read from module store, active modules subdirectory at /var/lib/selinux/targeted/active/modules. (Permission denied).
+libsemanage.semanage_direct_connect: could not establish direct connection (Permission denied).
+semodule:  Could not connect to policy handler
+[vagrant@selinux ~]$ sudo !!
+sudo semodule -l
+abrt
+accountsd
+acct
+afs
+afterburn
+aiccu
+aide
+ajaxterm
+alsa
+amanda
+amtu
+anaconda
+antivirus
+apache
+apcupsd
+apm
+application
+arpwatch
+asterisk
+auditadm
+authconfig
+authlogin
+automount
+avahi
+awstats
+bacula
+base
+bcfg2
+bind
+bitlbee
+blkmapd
+blueman
+bluetooth
+boinc
+boltd
+boothd
+bootloader
+bootupd
+brctl
+brltty
+bugzilla
+bumblebee
+cachefilesd
+calamaris
+callweaver
+canna
+ccs
+cdrecord
+certmaster
+certmonger
+certwatch
+cfengine
+cgroup
+chrome
+chronyd
+cinder
+cipe
+clock
+clogd
+cloudform
+cmirrord
+cobbler
+collectd
+colord
+comsat
+condor
+conman
+conntrackd
+consolekit
+coreos_installer
+couchdb
+courier
+cpucontrol
+cpufreqselector
+cpuplug
+cron
+ctdb
+cups
+cvs
+cyphesis
+cyrus
+daemontools
+dbadm
+dbskk
+dbus
+dcc
+ddclient
+denyhosts
+devicekit
+dhcp
+dictd
+dirsrv
+dirsrv-admin
+dmesg
+dmidecode
+dnsmasq
+dnssec
+dovecot
+drbd
+dspam
+entropyd
+exim
+fail2ban
+fcoe
+fdo
+fetchmail
+finger
+firewalld
+firewallgui
+firstboot
+fprintd
+freeipmi
+freqset
+fstools
+ftp
+fwupd
+games
+gdomap
+geoclue
+getty
+git
+gitosis
+glance
+gnome
+gpg
+gpm
+gpsd
+gssproxy
+guest
+hddtemp
+hostapd
+hostname
+hsqldb
+hwloc
+hypervkvp
+ibacm
+ica
+icecast
+iiosensorproxy
+inetd
+init
+inn
+insights_client
+iodine
+iotop
+ipmievd
+ipsec
+iptables
+irc
+irqbalance
+iscsi
+isns
+jabber
+jetty
+jockey
+journalctl
+kdump
+kdumpgui
+keepalived
+kerberos
+keyboardd
+keystone
+kismet
+kmscon
+kpatch
+ksmtuned
+ktalk
+l2tp
+ldap
+libraries
+likewise
+linuxptp
+lircd
+livecd
+lldpad
+loadkeys
+locallogin
+lockdev
+logadm
+logging
+logrotate
+logwatch
+lpd
+lsm
+lttng-tools
+lvm
+mailman
+mailscanner
+man2html
+mandb
+mcelog
+mediawiki
+memcached
+milter
+minidlna
+minissdpd
+mip6d
+mirrormanager
+miscfiles
+mock
+modemmanager
+modutils
+mojomojo
+mon_statd
+mongodb
+motion
+mount
+mozilla
+mpd
+mplayer
+mptcpd
+mrtg
+mta
+munin
+mysql
+mythtv
+naemon
+nagios
+namespace
+ncftool
+netlabel
+netutils
+networkmanager
+nginx
+ninfod
+nis
+nova
+nscd
+nsd
+nslcd
+ntop
+ntp
+numad
+nut
+nvme_stas
+nx
+obex
+oddjob
+opafm
+openct
+opendnssec
+openfortivpn
+openhpid
+openshift
+openshift-origin
+opensm
+openvpn
+openvswitch
+openwsman
+oracleasm
+osad
+pads
+passenger
+pcmcia
+pcp
+pcscd
+pdns
+pegasus
+permissivedomains
+pesign
+pingd
+piranha
+pkcs
+pkcs11proxyd
+pki
+plymouthd
+podsleuth
+policykit
+polipo
+portmap
+portreserve
+postfix
+postgresql
+postgrey
+powerprofiles
+ppp
+prelink
+prelude
+privoxy
+procmail
+prosody
+psad
+ptchown
+publicfile
+pulseaudio
+puppet
+pwauth
+qatlib
+qgs
+qmail
+qpid
+quantum
+quota
+rabbitmq
+radius
+radvd
+raid
+rasdaemon
+rdisc
+readahead
+realmd
+redis
+remotelogin
+rhcd
+rhcs
+rhev
+rhgb
+rhnsd
+rhsmcertd
+ricci
+rkhunter
+rkt
+rlogin
+rngd
+rolekit
+roundup
+rpc
+rpcbind
+rpm
+rrdcached
+rshd
+rshim
+rssh
+rsync
+rtas
+rtkit
+rwho
+samba
+sambagui
+sandboxX
+sanlock
+sap
+sasl
+sbd
+sblim
+screen
+secadm
+sectoolm
+selinuxutil
+sendmail
+sensord
+setrans
+setroubleshoot
+seunshare
+sge
+shorewall
+slocate
+slpd
+smartmon
+smokeping
+smoltclient
+smsd
+snapper
+snmp
+snort
+sosreport
+soundserver
+spamassassin
+speech-dispatcher
+squid
+ssh
+sslh
+sssd
+staff
+stalld
+stapserver
+stratisd
+stunnel
+su
+sudo
+svnserve
+swift
+switcheroo
+sysadm
+sysadm_secadm
+sysnetwork
+sysstat
+systemd
+tangd
+targetd
+tcpd
+tcsd
+telepathy
+telnet
+tftp
+tgtd
+thin
+thumb
+timedatex
+tlp
+tmpreaper
+tomcat
+tor
+tuned
+tvtime
+udev
+ulogd
+uml
+unconfined
+unconfineduser
+unlabelednet
+unprivuser
+updfstab
+usbmodules
+usbmuxd
+userdomain
+userhelper
+usermanage
+usernetctl
+uucp
+uuidd
+varnishd
+vdagent
+vhostmd
+virt
+vlock
+vmtools
+vmware
+vnstatd
+vpn
+w3c
+watchdog
+wdmd
+webadm
+webalizer
+wine
+wireguard
+wireshark
+xen
+xguest
+xserver
+zabbix
+zarafa
+zebra
+zoneminder
+zosremote
+[vagrant@selinux ~]$ semodule -r nginx
+libsemanage.semanage_create_store: Could not read from module store, active modules subdirectory at /var/lib/selinux/targeted/active/modules. (Permission denied).
+libsemanage.semanage_direct_connect: could not establish direct connection (Permission denied).
+semodule:  Could not connect to policy handler
+
+[vagrant@selinux ~]$ sudo !!
+sudo semodule -r nginx
+libsemanage.semanage_direct_remove_key: Removing last nginx module (no other nginx module exists at another priority).
+

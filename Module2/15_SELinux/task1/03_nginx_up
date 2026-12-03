@@ -1,0 +1,89 @@
+[vagrant@selinux ~]$ sudo setsebool -P nis_enabled on
+[vagrant@selinux ~]$ echo $?
+0
+[vagrant@selinux ~]$ sudo systemctl restart nginx.service
+[vagrant@selinux ~]$ history
+    1  ls -l
+    2  cat /etc/os-release 
+    3  systemctl status
+    4  systemctl list-units
+    5  systemctl status nginx.service
+    6  systemctl status firewalld
+    7  systemctl status ufw
+    8  nginx -t
+    9  sudo nginx -t
+   10  getenforce
+   11  sudo ls -l /var/log/audit/
+   12  sudo cat /var/log/audit/audit.log
+   13  sudo grep -i 'nginx' /var/log/audit/audit.log
+   14  grep -i '1796295263.720:854'
+   15  grep -i '1796295263.720:854' /var/log/audit/audit.log
+   16  sudo grep -i '1796295263.720:854' /var/log/audit/audit.log
+   17  sudo grep -i '1796295263.720:854' /var/log/audit/audit.log | audit2why
+   18  setsebool -P nis_enabled 1
+   19  sudo setsebool -P nis_enabled 1
+   20  echo $?
+   21  sudo systemctl restart nginx.service
+   22  sudo systemctl status nginx.service
+   23  lsof -i
+   24  ss -tulpn state listening
+   25  ss -tlpn state listening
+   26  sudo ss -tlpn state listening
+   27  sudo nginx -t
+   28  sudo systemctl status nginx.service
+   29  ip -br a
+   30  sudo setsebool -P nis_enabled on
+   31  echo $?
+   32  sudo systemctl restart nginx.service
+   33  history
+[vagrant@selinux ~]$ !22
+sudo systemctl status nginx.service
+● nginx.service - The nginx HTTP and reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; disabled; preset: disabled)
+     Active: active (running) since Thu 2026-12-03 11:42:59 UTC; 8s ago
+    Process: 7166 ExecStartPre=/usr/bin/rm -f /run/nginx.pid (code=exited, status=0/SUCCESS)
+    Process: 7168 ExecStartPre=/usr/sbin/nginx -t (code=exited, status=0/SUCCESS)
+    Process: 7169 ExecStart=/usr/sbin/nginx (code=exited, status=0/SUCCESS)
+   Main PID: 7170 (nginx)
+      Tasks: 3 (limit: 12052)
+     Memory: 3.1M (peak: 3.2M)
+        CPU: 42ms
+     CGroup: /system.slice/nginx.service
+             ├─7170 "nginx: master process /usr/sbin/nginx"
+             ├─7171 "nginx: worker process"
+             └─7172 "nginx: worker process"
+
+Dec 03 11:42:59 selinux systemd[1]: Starting The nginx HTTP and reverse proxy server...
+Dec 03 11:42:59 selinux nginx[7168]: nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+Dec 03 11:42:59 selinux nginx[7168]: nginx: configuration file /etc/nginx/nginx.conf test is successful
+Dec 03 11:42:59 selinux systemd[1]: Started The nginx HTTP and reverse proxy server.
+[vagrant@selinux ~]$ lsof -i
+-bash: lsof: command not found
+[vagrant@selinux ~]$ ss -t state listeniing
+ss: wrong state name: listeniing
+[vagrant@selinux ~]$ ss -t state listening
+Recv-Q                          Send-Q                                                   Local Address:Port                                                      Peer Address:Port                          
+0                               4096                                                           0.0.0.0:sunrpc                                                         0.0.0.0:*                             
+0                               128                                                            0.0.0.0:ssh                                                            0.0.0.0:*                             
+0                               511                                                            0.0.0.0:4881                                                           0.0.0.0:*                             
+0                               4096                                                              [::]:sunrpc                                                            [::]:*                             
+0                               128                                                               [::]:ssh                                                               [::]:*                             
+0                               511                                                               [::]:4881                                                              [::]:*                             
+[vagrant@selinux ~]$ sudo ss -t state listening
+Recv-Q                          Send-Q                                                   Local Address:Port                                                      Peer Address:Port                          
+0                               4096                                                           0.0.0.0:sunrpc                                                         0.0.0.0:*                             
+0                               128                                                            0.0.0.0:ssh                                                            0.0.0.0:*                             
+0                               511                                                            0.0.0.0:4881                                                           0.0.0.0:*                             
+0                               4096                                                              [::]:sunrpc                                                            [::]:*                             
+0                               128                                                               [::]:ssh                                                               [::]:*                             
+0                               511                                                               [::]:4881                                                              [::]:*                             
+[vagrant@selinux ~]$ sudo ss -tulpn state listening
+Netid         Recv-Q         Send-Q                 Local Address:Port                   Peer Address:Port         Process                                                                                  
+tcp           0              4096                         0.0.0.0:111                         0.0.0.0:*             users:(("rpcbind",pid=628,fd=4),("systemd",pid=1,fd=106))                               
+tcp           0              128                          0.0.0.0:22                          0.0.0.0:*             users:(("sshd",pid=1019,fd=7))                                                          
+tcp           0              511                          0.0.0.0:4881                        0.0.0.0:*             users:(("nginx",pid=7172,fd=6),("nginx",pid=7171,fd=6),("nginx",pid=7170,fd=6))         
+tcp           0              4096                            [::]:111                            [::]:*             users:(("rpcbind",pid=628,fd=6),("systemd",pid=1,fd=109))                               
+tcp           0              128                             [::]:22                             [::]:*             users:(("sshd",pid=1019,fd=8))                                                          
+tcp           0              511                             [::]:4881                           [::]:*             users:(("nginx",pid=7172,fd=7),("nginx",pid=7171,fd=7),("nginx",pid=7170,fd=7))         
+[vagrant@selinux ~]$ 
+

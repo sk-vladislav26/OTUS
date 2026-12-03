@@ -1,0 +1,31 @@
+[vagrant@client ~]$ uptime
+ 12:52:26 up 0 min,  1 user,  load average: 0.45, 0.11, 0.04
+[vagrant@client ~]$ history
+    1  nsupdate -k /etc/named.zonetransfer.key
+    2  sudo -i
+    3  uptime
+    4  history
+[vagrant@client ~]$ dig @192.168.50.10 www.ddns.lab
+
+; <<>> DiG 9.16.50-RH <<>> @192.168.50.10 www.ddns.lab
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 37866
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 46278c44fbbc063c010000006b1166226970b784fd3e8540 (good)
+;; QUESTION SECTION:
+;www.ddns.lab.			IN	A
+
+;; ANSWER SECTION:
+www.ddns.lab.		60	IN	A	192.168.50.15
+
+;; Query time: 2 msec
+;; SERVER: 192.168.50.10#53(192.168.50.10)
+;; WHEN: Thu Dec 03 12:52:50 UTC 2026
+;; MSG SIZE  rcvd: 85
+
+

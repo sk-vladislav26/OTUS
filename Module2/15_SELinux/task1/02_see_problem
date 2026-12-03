@@ -1,0 +1,36 @@
+type=rpm key_enforce=0 gpg_res=1 root_dir="/" comm="yum" exe="/usr/bin/python3.9" hostname=? addr=? terminal=? res=success'UID="root" AUID="vagrant"
+type=SOFTWARE_UPDATE msg=audit(1796295226.278:801): pid=5616 uid=0 auid=1000 ses=3 subj=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 msg='op=install sw="nginx-2:1.20.1-32.el9_9.2.alma.2.x86_64" sw_type=rpm key_enforce=0 gpg_res=1 root_dir="/" comm="yum" exe="/usr/bin/python3.9" hostname=? addr=? terminal=? res=success'UID="root" AUID="vagrant"
+type=AVC msg=audit(1796295263.720:854): avc:  denied  { name_bind } for  pid=6951 comm="nginx" src=4881 scontext=system_u:system_r:httpd_t:s0 tcontext=system_u:object_r:unreserved_port_t:s0 tclass=tcp_socket permissive=0
+type=SYSCALL msg=audit(1796295263.720:854): arch=c000003e syscall=49 success=no exit=-13 a0=6 a1=556afe0f9870 a2=10 a3=7fff1d32f3f0 items=0 ppid=1 pid=6951 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nginx" exe="/usr/sbin/nginx" subj=system_u:system_r:httpd_t:s0 key=(null)ARCH=x86_64 SYSCALL=bind AUID="unset" UID="root" GID="root" EUID="root" SUID="root" FSUID="root" EGID="root" SGID="root" FSGID="root"
+type=SERVICE_START msg=audit(1796295263.722:855): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=nginx comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'UID="root" AUID="unset"
+[vagrant@selinux ~]$ grep -i '1796295263.720:854'
+^C
+[vagrant@selinux ~]$ grep -i '1796295263.720:854' /var/log/audit/audit.log
+grep: /var/log/audit/audit.log: Permission denied
+[vagrant@selinux ~]$ sudo !!
+
+
+sudo grep -i '1796295263.720:854' /var/log/audit/audit.log
+type=AVC msg=audit(1796295263.720:854): avc:  denied  { name_bind } for  pid=6951 comm="nginx" src=4881 scontext=system_u:system_r:httpd_t:s0 tcontext=system_u:object_r:unreserved_port_t:s0 tclass=tcp_socket permissive=0
+type=SYSCALL msg=audit(1796295263.720:854): arch=c000003e syscall=49 success=no exit=-13 a0=6 a1=556afe0f9870 a2=10 a3=7fff1d32f3f0 items=0 ppid=1 pid=6951 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="nginx" exe="/usr/sbin/nginx" subj=system_u:system_r:httpd_t:s0 key=(null)ARCH=x86_64 SYSCALL=bind AUID="unset" UID="root" GID="root" EUID="root" SUID="root" FSUID="root" EGID="root" SGID="root" FSGID="root"
+type=PROCTITLE msg=audit(1796295263.720:854): proctitle=2F7573722F7362696E2F6E67696E78002D74
+[vagrant@selinux ~]$ sudo grep -i '1796295263.720:854' /var/log/audit/audit.log | au
+audit2allow  audit2why    auditctl     auditd       augenrules   aulast       aulastlog    aureport     ausearch     ausyscall    authselect   auvirt       
+[vagrant@selinux ~]$ sudo grep -i '1796295263.720:854' /var/log/audit/audit.log | au
+audit2allow  audit2why    auditctl     auditd       augenrules   aulast       aulastlog    aureport     ausearch     ausyscall    authselect   auvirt       
+
+
+[vagrant@selinux ~]$ sudo grep -i '1796295263.720:854' /var/log/audit/audit.log | audit2why
+type=AVC msg=audit(1796295263.720:854): avc:  denied  { name_bind } for  pid=6951 comm="nginx" src=4881 scontext=system_u:system_r:httpd_t:s0 tcontext=system_u:object_r:unreserved_port_t:s0 tclass=tcp_socket permissive=0
+
+	Was caused by:
+	The boolean nis_enabled was set incorrectly. 
+	Description:
+	Allow nis to enabled
+
+	Allow access by executing:
+	# setsebool -P nis_enabled 1
+[vagrant@selinux ~]$ 
+
+
+

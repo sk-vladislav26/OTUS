@@ -1,0 +1,72 @@
+sudo setsebool -P nis_enabled off
+[vagrant@selinux ~]$ echo $?
+0
+[vagrant@selinux ~]$ history
+    1  ls -l
+    2  cat /etc/os-release 
+    3  systemctl status
+    4  systemctl list-units
+    5  systemctl status nginx.service
+    6  systemctl status firewalld
+    7  systemctl status ufw
+    8  nginx -t
+    9  sudo nginx -t
+   10  getenforce
+   11  sudo ls -l /var/log/audit/
+   12  sudo cat /var/log/audit/audit.log
+   13  sudo grep -i 'nginx' /var/log/audit/audit.log
+   14  grep -i '1796295263.720:854'
+   15  grep -i '1796295263.720:854' /var/log/audit/audit.log
+   16  sudo grep -i '1796295263.720:854' /var/log/audit/audit.log
+   17  sudo grep -i '1796295263.720:854' /var/log/audit/audit.log | audit2why
+   18  setsebool -P nis_enabled 1
+   19  sudo setsebool -P nis_enabled 1
+   20  echo $?
+   21  sudo systemctl restart nginx.service
+   22  sudo systemctl status nginx.service
+   23  lsof -i
+   24  ss -tulpn state listening
+   25  ss -tlpn state listening
+   26  sudo ss -tlpn state listening
+   27  sudo nginx -t
+   28  sudo systemctl status nginx.service
+   29  ip -br a
+   30  sudo setsebool -P nis_enabled on
+   31  echo $?
+   32  sudo systemctl restart nginx.service
+   33  history
+   34  sudo systemctl status nginx.service
+   35  lsof -i
+   36  ss -t state listeniing
+   37  ss -t state listening
+   38  sudo ss -t state listening
+   39  sudo ss -tulpn state listening
+   40  getsebool -a | grep nis_enabled
+   41  setsebool -P nis_enabled off
+   42  sudo setsebool -P nis_enabled off
+   43  echo $?
+   44  history
+[vagrant@selinux ~]$ !32 && !34
+sudo systemctl restart nginx.service && sudo systemctl status nginx.service
+Job for nginx.service failed because the control process exited with error code.
+See "systemctl status nginx.service" and "journalctl -xeu nginx.service" for details.
+[vagrant@selinux ~]$ sudo systemctl restart nginx.service ; sudo systemctl status nginx.service
+Job for nginx.service failed because the control process exited with error code.
+See "systemctl status nginx.service" and "journalctl -xeu nginx.service" for details.
+× nginx.service - The nginx HTTP and reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; disabled; preset: disabled)
+     Active: failed (Result: exit-code) since Thu 2026-12-03 11:47:31 UTC; 50ms ago
+   Duration: 4min 21.426s
+    Process: 7229 ExecStartPre=/usr/bin/rm -f /run/nginx.pid (code=exited, status=0/SUCCESS)
+    Process: 7230 ExecStartPre=/usr/sbin/nginx -t (code=exited, status=1/FAILURE)
+        CPU: 24ms
+
+Dec 03 11:47:31 selinux systemd[1]: Starting The nginx HTTP and reverse proxy server...
+Dec 03 11:47:31 selinux nginx[7230]: nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+Dec 03 11:47:31 selinux nginx[7230]: nginx: [emerg] bind() to 0.0.0.0:4881 failed (13: Permission de>
+Dec 03 11:47:31 selinux nginx[7230]: nginx: configuration file /etc/nginx/nginx.conf test failed
+Dec 03 11:47:31 selinux systemd[1]: nginx.service: Control process exited, code=exited, status=1/FAI>
+Dec 03 11:47:31 selinux systemd[1]: nginx.service: Failed with result 'exit-code'.
+Dec 03 11:47:31 selinux systemd[1]: Failed to start The nginx HTTP and reverse proxy server.
+[vagrant@selinux ~]$ 
+
