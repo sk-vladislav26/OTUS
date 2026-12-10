@@ -1,0 +1,18 @@
+# --- Vagrant ---
+.vagrant/
+*.box
+*.log
+
+# --- SSH-ключи (на всякий случай) ---
+**/private_key
+**/private_key.pub
+*.pem
+*.key
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+
+# --- Ansible ---
+*.retry
+ansible.log
