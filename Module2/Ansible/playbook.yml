@@ -1,0 +1,6 @@
+---
+- name: Conf nginx host
+  hosts: nginx
+  become: true
+  roles:
+    - nginx
