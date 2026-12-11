@@ -3,11 +3,11 @@
 
 MACHINES = {
   :nginx => {
-        :box_name => "/home/skv0505/BASH_dir/Vagrant/ubuntu_22_04_libv.box",
-        :vm_name => "nginx",
-        :net => [
-           ["192.168.11.150", "255.255.255.0", "mynet"],
-        ]
+    :box_name => "/home/skv0505/BASH_dir/Vagrant/ubuntu_22_04_libv.box",
+    :vm_name => "nginx",
+    :net => [
+      ["192.168.11.150", "255.255.255.0", "mynet"],
+    ]
   }
 }
 
@@ -20,11 +20,13 @@ Vagrant.configure("2") do |config|
       box.vm.box = boxconfig[:box_name]
       box.vm.hostname = boxconfig[:vm_name]
 
+      # ---------- Libvirt provider ----------
       box.vm.provider "libvirt" do |lv|
         lv.memory = 768
         lv.cpus = 1
       end
 
+      # ---------- Private network ----------
       boxconfig[:net].each do |ipconf|
         box.vm.network "private_network",
           ip: ipconf[0],
@@ -32,26 +34,23 @@ Vagrant.configure("2") do |config|
           libvirt__network_name: ipconf[2]
       end
 
+      # ---------- Public network ----------
       if boxconfig.key?(:public)
         box.vm.network "public_network", boxconfig[:public]
       end
-       
-     # # ---------- Shell provisioner  ----------
-     # box.vm.provision "shell", inline: <<-SHELL
-     #  mkdir -p /etc/systemd/resolved.conf.d
-     #   printf "[Resolve]\\nDNS=8.8.8.8 1.1.1.1\\nFallbackDNS=8.8.4.4 1.0.0.1\\n" \
-     #   > /etc/systemd/resolved.conf.d/dns.conf
-     #   systemctl restart systemd-resolved 2>/dev/null || true
-     #   grep -q "8.8.8.8" /etc/resolv.conf || \\
-     #   printf "nameserver 8.8.8.8\\nnameserver 1.1.1.1\\n" > /etc/resolv.conf
-     # SHELL
 
-      # ---------- Ansible provisioner  ----------
+      # ---------- Shell provisioner ----------
+      box.vm.provision "shell", inline: <<-SHELL
+        sed -i 's/^DNSSEC=yes/DNSSEC=no/' /etc/systemd/resolved.conf && systemctl restart systemd-resolved
+      SHELL
+
+      # ---------- Ansible provisioner ----------
       box.vm.provision "ansible" do |ansible|
         ansible.playbook = "playbook.yml"
         ansible.inventory_path = "inventory.yml"
         # ansible.verbose = "vv"
       end
+
     end
   end
 end
