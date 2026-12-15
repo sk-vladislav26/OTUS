@@ -1,0 +1,39 @@
+services:
+  redmine:
+    build: .
+    container_name: redmine-custom
+    restart: unless-stopped
+    ports:
+      - "9080:3000"
+    environment:
+      REDMINE_DB_POSTGRES: db
+      REDMINE_DB_DATABASE: redmine
+      REDMINE_DB_USERNAME: redmine
+      REDMINE_DB_PASSWORD: redmine_secret
+    volumes:
+      # 1. Загруженные файлы (вложения, документы)
+      - redmine_files:/usr/src/redmine/files
+      # 2. Плагины
+      - redmine_plugins:/usr/src/redmine/plugins
+      # 3. Темы (если хотите добавлять/менять темы без пересборки)
+      - redmine_themes:/usr/src/redmine/themes
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16-alpine
+    container_name: redmine-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: redmine
+      POSTGRES_USER: redmine
+      POSTGRES_PASSWORD: redmine_secret
+    volumes:
+      # 4. Данные базы данных
+      - redmine_db_data:/var/lib/postgresql/data
+
+volumes:
+  redmine_files:
+  redmine_plugins:
+  redmine_themes:
+  redmine_db_data:
