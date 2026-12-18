@@ -1,0 +1,67 @@
+MACHINES = {
+  :"pam" => {
+              :box_name => "/home/skv0505/BASH_dir/Vagrant/ubuntu_22_04_libv.box",
+              :cpus => 2,
+              :memory => 1024,
+              :ip => "192.168.57.10",
+            }
+}
+
+Vagrant.configure("2") do |config|
+  MACHINES.each do |boxname, boxconfig|
+    config.vm.synced_folder ".", "/vagrant", disabled: true
+    config.vm.network "private_network", ip: boxconfig[:ip]
+    config.vm.define boxname do |box|
+      box.vm.box = boxconfig[:box_name]
+      box.vm.hostname = boxname.to_s
+
+      box.vm.provider "libvirt" do |lv|
+        lv.memory = boxconfig[:memory]
+        lv.cpus = boxconfig[:cpus]
+      end
+
+      box.vm.provision "shell", inline: <<-'SHELL'
+        set -e
+
+        # 1. Разрешаем SSH-аутентификацию по паролю
+        sed -i 's/^#\?PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config
+        systemctl restart sshd.service
+
+        # 2. Создаём пользователей otusadm и otus (идемпотентно)
+        id otusadm >/dev/null 2>&1 || useradd -m -s /bin/bash otusadm
+        id otus    >/dev/null 2>&1 || useradd -m -s /bin/bash otus
+
+        # 3. Задаём пароли (Ubuntu-вариант, вместо passwd --stdin)
+        printf 'otusadm:Otus2022!\notus:Otus2022!\n' | chpasswd
+
+        # 4. Создаём группу admin и добавляем в неё vagrant, root, otusadm
+        groupadd -f admin
+        usermod -a -G admin otusadm
+        usermod -a -G admin root
+        usermod -a -G admin vagrant
+
+        # 5. Скрипт контроля доступа: в выходные пускаем только admin
+        cat > /usr/local/bin/login.sh <<'SCRIPT'
+#!/bin/bash
+# Первое условие: день недели — суббота или воскресенье
+if [ "$(date +%a)" = "Sat" ] || [ "$(date +%a)" = "Sun" ]; then
+    # Второе условие: входит ли пользователь в группу admin
+    if getent group admin | grep -qw "$PAM_USER"; then
+        exit 0
+    else
+        exit 1
+    fi
+else
+    exit 0
+fi
+SCRIPT
+        chmod +x /usr/local/bin/login.sh
+
+        # 6. Подключаем pam_exec в /etc/pam.d/sshd (Ubuntu-версия файла)
+        if ! grep -q 'pam_exec.so.*login.sh' /etc/pam.d/sshd; then
+            sed -i '/^@include common-auth/a auth required pam_exec.so debug /usr/local/bin/login.sh' /etc/pam.d/sshd
+        fi
+      SHELL
+    end
+  end
+end
